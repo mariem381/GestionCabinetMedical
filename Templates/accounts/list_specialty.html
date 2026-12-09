@@ -1,0 +1,13 @@
+<h1>Liste des spécialités</h1>
+
+<ul>
+    {% for s in specialties %}
+        <li>
+            <a href="{% url 'detailsSpecialty' s.pk %}">
+                {{ s.name }}
+            </a>
+        </li>
+    {% empty %}
+        <li>Liste vide</li>
+    {% endfor %}
+</ul>

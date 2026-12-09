@@ -1,0 +1,13 @@
+<h1>Ajouter une spécialité</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    {{ form.name.errors }}
+
+    <label>Nom de la spécialité</label>
+
+    {{ form.name }}
+
+    <button type="submit">Save</button>
+</form>
