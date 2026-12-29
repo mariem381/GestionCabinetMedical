@@ -1,4 +1,9 @@
-<h1>Ajouter une spécialité</h1>
+
+{% if form.instance.pk %}
+    <h1>Modifier une spécialité</h1>
+{% else %}
+    <h1>Ajouter une spécialité</h1>
+{% endif %}
 
 <form method="post">
     {% csrf_token %}

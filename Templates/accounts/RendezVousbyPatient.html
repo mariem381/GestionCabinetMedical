@@ -1,0 +1,25 @@
+
+<h1>Rendez-vous de {{ patient.username }}</h1>
+
+<ul>
+    {% for d in listerendezvous %}
+        <li>
+            Motif : {{ d.reason }} <br>
+            Date : {{ d.appointment_date }} <br>
+            Statut : {{ d.status }} <br>
+            Médecin : {{ d.doctor }} <br>
+
+            {% if d.status == 'PENDING' %}
+                <a href="{% url 'updateRDVByPatient' d.pk %}">
+                    Modifier
+                </a>
+            {% endif %}
+
+            <a href="{% url 'deleteRDVByPatient' d.pk %}">
+                Supprimer
+            </a>
+        </li>
+    {% empty %}
+        <li>Aucun rendez-vous trouvé.</li>
+    {% endfor %}
+</ul>

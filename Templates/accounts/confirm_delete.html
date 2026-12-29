@@ -1,0 +1,11 @@
+<h1>Supprimer {{ object.name }} ?</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    <button type="submit">Confirmer</button>
+
+    <a href="{% url 'listSpecialties' %}">
+        Annuler
+    </a>
+</form>

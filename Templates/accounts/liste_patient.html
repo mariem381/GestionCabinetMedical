@@ -1,0 +1,21 @@
+
+<h1>Liste des patients</h1>
+
+<ul>
+    {% for p in patients %}
+        <li>
+            {{ p.username }}
+
+            <a href="{% url 'listeRendezVousByPatient' p.id %}">
+                Ses rendez-vous
+            </a>
+        </li>
+    {% empty %}
+        <li>Aucun patient trouvé.</li>
+    {% endfor %}
+</ul>
+
+<form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit">Se déconnecter</button>
+</form>

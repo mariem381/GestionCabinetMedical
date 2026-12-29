@@ -6,6 +6,14 @@
             <a href="{% url 'detailsSpecialty' s.pk %}">
                 {{ s.name }}
             </a>
+
+            <a href="{% url 'updateSpecialty' s.pk %}">
+                Modifier
+            </a>
+
+            <a href="{% url 'deleteSpecialty' s.pk %}">
+                Supprimer
+            </a>
         </li>
     {% empty %}
         <li>Liste vide</li>
